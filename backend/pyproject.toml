@@ -1,0 +1,51 @@
+[project]
+name = "resume-enhancer-backend"
+version = "0.1.0"
+description = "NxtWave Resume Enhancer — Django REST backend"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=5.2,<6.0",
+    "djangorestframework>=3.16,<4.0",
+    "djangorestframework-simplejwt>=5.5,<6.0",
+    "django-cors-headers>=4.7,<5.0",
+    "django-environ>=0.12,<0.13",
+    "drf-spectacular>=0.28,<0.29",
+    "psycopg[binary]>=3.2,<4.0",
+    "celery[redis]>=5.5,<6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.11",
+    "ruff>=0.11",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # import sorting
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "C4",  # comprehensions
+    "DJ",  # django-specific rules
+    "SIM", # simplify
+    "T20", # no stray print statements
+    "RUF", # ruff-native rules
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"

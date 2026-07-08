@@ -1,0 +1,26 @@
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/staticfiles/
+backend/media/
+
+# --- Environment / secrets (never commit real values) ------------------------
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Node / frontend ----------------------------------------------------------
+node_modules/
+frontend/dist/
+coverage/
+*.tsbuildinfo
+
+# --- OS / editors --------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.log

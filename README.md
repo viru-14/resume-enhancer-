@@ -9,6 +9,8 @@ Full product roadmap and architecture principles: [`project_summary.md`](project
 
 **Status: Milestone 0 complete** — monorepo skeleton, auth, Postgres + Celery/Redis wiring,
 global API error envelope, CI, and the authenticated frontend shell.
+The complete build log — every file and every decision explained, with alternatives —
+is in [`docs/MILESTONE_0.md`](docs/MILESTONE_0.md).
 
 ## Stack
 
